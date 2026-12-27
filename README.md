@@ -1,12 +1,12 @@
-# card-dex
+# poke-dex
 
 Pokédex đen trắng để bé tập đọc tiếng Anh, làm cho Kyocera KY-01L (e-paper 480×600).
 HTML tĩnh, không cần JavaScript (trừ `test.html`). Repo không chứa ảnh: trang load ảnh từ PokeAPI/sprites.
 
 ## Đưa lên GitHub Pages
-1. Tạo repo public tên `card-dex`, đẩy toàn bộ thư mục này lên nhánh `main`.
+1. Tạo repo public tên `poke-dex`, đẩy toàn bộ thư mục này lên nhánh `main`.
 2. Vào Settings > Pages > Deploy from a branch, chọn `main` và `/docs`, bấm Save.
-3. Mở `https://<username>.github.io/card-dex/test.html` trên KY-01L trước.
+3. Mở `https://<username>.github.io/poke-dex/test.html` trên KY-01L trước.
 
 ## Sửa hoặc thêm Pokémon
 1. Thêm một mục vào `data/pokemon.json` với `id`, `name`, `story` (danh sách các câu).
@@ -16,5 +16,6 @@ HTML tĩnh, không cần JavaScript (trừ `test.html`). Repo không chứa ản
 Cần Node 18 trở lên, không cần cài thêm gói nào. Giao diện nằm ở `src/style.css`.
 
 ## Lưu ý
-Unofficial fan project. Not affiliated with Nintendo, Game Freak, Creatures or The Pokémon Company.
-Pokémon names and images belong to their owners.
+Unofficial fan project, made only to help children practise reading English. Non-commercial.
+
+Pokémon and Pokémon character names are trademarks of Nintendo. Pokémon names and images © Nintendo, Creatures Inc. and GAME FREAK inc. This project is not affiliated with or endorsed by these companies or The Pokémon Company. Data and images come from [PokeAPI](https://pokeapi.co/).

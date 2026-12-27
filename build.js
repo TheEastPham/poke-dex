@@ -64,8 +64,9 @@ fs.writeFileSync(path.join(OUT, 'test.html'),
 fs.writeFileSync(path.join(OUT, 'test-sw.js'), '// Empty on purpose: only used by test.html\n');
 
 listPages('index', 'Card Dex', list, ['find.html', 'Find'],
-  '<p class="note">Unofficial fan project. Not affiliated with Nintendo, Game Freak, Creatures or The Pokémon Company. ' +
-  'Pokémon names and images belong to their owners. <a href="test.html">Device test</a></p>\n');
+  '<p class="note">Unofficial fan project, made only to help children practise reading English. Non-commercial. ' +
+  'Pokémon and Pokémon character names are trademarks of Nintendo. Pokémon names and images © Nintendo, Creatures Inc. and GAME FREAK inc. ' +
+  'Not affiliated with or endorsed by these companies or The Pokémon Company. Data and images: PokeAPI. <a href="test.html">Device test</a></p>\n');
 
 // Find: by number, letter or type
 var letters = {}, types = {};
