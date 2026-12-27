@@ -77,7 +77,7 @@ list.forEach(function (p) {
 });
 function group(file, title, cells, cols) { page(file, title, '<h1>' + title + '</h1>\n' + rows(cells, cols) + rows([btn('find.html', 'Back')], 1)); }
 page('find.html', 'Find', '<h1>Find</h1>\n' + rows([btn('find-number.html', 'By number'), btn('find-letter.html', 'By letter'),
-  btn('find-type.html', 'By type'), btn('index.html', 'Home')], 1));
+  btn('find-type.html', 'By type'), btn('offline.html', 'Save offline'), btn('index.html', 'Home')], 1));
 var NUM = 20, blocks = Math.ceil(list.length / NUM);
 function numFile(k) { return 'find-number' + (k ? '-' + (k + 1) : '') + '.html'; }
 for (var b = 0; b < blocks; b++) {
@@ -100,4 +100,11 @@ list.forEach(function (p, i) {
     rows([btn(prev && pad(prev.id) + '.html', '&lt; Prev'), btn('../index' + (pg ? '-' + (pg + 1) : '') + '.html', 'List'),
       btn(next && pad(next.id) + '.html', 'Next &gt;')], 3), '../');
 });
+// Offline: the worker, and a page that saves every file and picture
+fs.copyFileSync(path.join(SRC, 'sw.js'), path.join(OUT, 'sw.js'));
+var files = ['./'].concat(fs.readdirSync(OUT).filter(function (f) { return /\.(html|css)$/.test(f); }),
+  fs.readdirSync(path.join(OUT, 'p')).map(function (f) { return 'p/' + f; }), ['offline.html']);
+list.forEach(function (p) { files.push(IMG + p.id + '.png', IMG + 'other/official-artwork/' + p.id + '.png'); });
+fs.writeFileSync(path.join(OUT, 'offline.html'),
+  fs.readFileSync(path.join(SRC, 'offline.html'), 'utf8').replace('/*FILES*/[]', JSON.stringify(files)));
 console.log('Built ' + list.length + ' Pokémon into docs/');

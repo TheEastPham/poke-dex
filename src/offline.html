@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Offline</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<h1>Offline</h1>
+<p id="msg">This needs JavaScript.</p>
+<p><button class="btn" id="go" style="width:100%;display:none">Save all</button></p>
+<p><a class="btn" href="index.html">Home</a></p>
+<script>
+(function () {
+  var FILES = /*FILES*/[];
+  var msg = document.getElementById('msg'), go = document.getElementById('go');
+  if (!('serviceWorker' in navigator) || !window.caches) { msg.textContent = 'This browser cannot save pages.'; return; }
+  msg.textContent = 'Connect to Wi-Fi, then press Save all. Keep this page open.';
+  go.style.display = 'block';
+
+  function save(url) {
+    var pic = url.indexOf('https:') === 0, name = pic ? 'dex-pics' : 'dex-pages';
+    return caches.open(name).then(function (c) {
+      return (pic ? c.match(url) : Promise.resolve()).then(function (hit) {
+        if (hit) return;
+        return fetch(url, pic ? { mode: 'cors' } : { cache: 'no-cache' }).then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          return c.put(url, r);
+        });
+      });
+    });
+  }
+
+  go.onclick = function () {
+    var i = 0, bad = 0;
+    go.disabled = true;
+    function next() {
+      if (i === FILES.length) {
+        msg.textContent = bad ? bad + ' files failed. Press Save all again.' : 'Saved. You can read without Wi-Fi.';
+        go.disabled = false;
+        return;
+      }
+      if (i % 10 === 0) msg.textContent = 'Saving ' + i + ' / ' + FILES.length;
+      save(FILES[i++]).then(next, function () { bad++; next(); });
+    }
+    msg.textContent = 'Starting...';
+    navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; })
+      .then(next, function () { msg.textContent = 'Could not start saving.'; go.disabled = false; });
+  };
+}());
+</script>
+</body></html>
