@@ -1,0 +1,27 @@
+* { -webkit-box-sizing: border-box; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0 auto; padding: 6px; max-width: 480px; background: #fff; color: #000;
+  font: 20px/1.4 sans-serif; -webkit-tap-highlight-color: rgba(0,0,0,0); }
+a { color: #000; }
+h1 { margin: 0 0 6px; padding-bottom: 4px; border-bottom: 2px solid #000; font-size: 24px; line-height: 1.2; }
+h1 small { float: right; font-size: 18px; font-weight: normal; line-height: 29px; }
+h2 { margin: 10px 0 4px; font-size: 20px; }
+p { margin: 0 0 8px; }
+img { border: 0; -webkit-filter: grayscale(100%); filter: grayscale(100%); }
+table { width: 100%; border-collapse: separate; border-spacing: 4px; table-layout: fixed; }
+td { padding: 0; vertical-align: top; }
+.btn { display: block; min-height: 48px; padding: 9px 4px; border: 2px solid #000; background: #fff;
+  font-size: 19px; line-height: 26px; font-weight: bold; text-align: center; text-decoration: none; }
+.off { border: 2px solid #fff; }
+.tile { display: block; padding: 2px; border: 2px solid #000; text-align: center; text-decoration: none;
+  font-size: 16px; line-height: 20px; font-weight: bold; }
+.tile img { display: block; margin: 0 auto; }
+.card { border-spacing: 0; }
+.card td { vertical-align: middle; }
+.pic { width: 58%; text-align: center; }
+.pic img { display: block; margin: 0 auto; width: 140px; height: 140px; }
+.facts { font-size: 17px; line-height: 24px; }
+.read { margin: 4px 0 6px; font-size: 21px; line-height: 1.35; }
+.note { margin: 8px 4px 0; font-size: 13px; line-height: 1.3; }
+
+@media (min-width: 440px) { .pic img { width: 210px; height: 210px; } .read { font-size: 26px; } }

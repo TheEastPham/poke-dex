@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Device test</title>
+<link rel="stylesheet" href="style.css">
+<style>#out{font-size:16px;line-height:1.35;word-wrap:break-word;word-break:break-word}.g{border-spacing:0;border:2px solid #000}.g td{height:36px}</style>
+</head><body>
+<h1>Device test</h1>
+<div id="out"><b>JavaScript:</b> NO</div>
+<h2>Picture test</h2>
+<div><img id="pic" width="96" height="96" alt="PICTURE FAILED" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png"></div>
+<h2>16 greys</h2>
+<table class="g"><tr><td style="background:rgb(0,0,0)"></td><td style="background:rgb(17,17,17)"></td><td style="background:rgb(34,34,34)"></td><td style="background:rgb(51,51,51)"></td><td style="background:rgb(68,68,68)"></td><td style="background:rgb(85,85,85)"></td><td style="background:rgb(102,102,102)"></td><td style="background:rgb(119,119,119)"></td><td style="background:rgb(136,136,136)"></td><td style="background:rgb(153,153,153)"></td><td style="background:rgb(170,170,170)"></td><td style="background:rgb(187,187,187)"></td><td style="background:rgb(204,204,204)"></td><td style="background:rgb(221,221,221)"></td><td style="background:rgb(238,238,238)"></td><td style="background:rgb(255,255,255)"></td></tr></table>
+<p><br><a class="btn" href="index.html">Home</a></p>
+<script>
+(function () {
+  var out = document.getElementById('out'), pic = document.getElementById('pic'), rows = {}, order = [];
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function put(k, v) {
+    if (!rows.hasOwnProperty(k)) order.push(k);
+    rows[k] = v;
+    var h = '', i;
+    for (i = 0; i < order.length; i++) h += '<div><b>' + order[i] + ':</b> ' + esc(rows[order[i]]) + '</div>';
+    out.innerHTML = h;
+  }
+  put('JavaScript', 'YES');
+  put('Viewport', (window.innerWidth || document.documentElement.clientWidth) + ' x ' + (window.innerHeight || document.documentElement.clientHeight));
+  put('Screen', screen.width + ' x ' + screen.height);
+  put('Pixel ratio', window.devicePixelRatio || 'unknown');
+  put('Picture', 'loading...');
+  function check() { put('Picture', pic.naturalWidth > 0 ? 'OK' : 'FAILED'); }
+  if (pic.complete) check(); else { pic.onload = check; pic.onerror = check; }
+  if (!('serviceWorker' in navigator)) put('ServiceWorker', 'NO');
+  else {
+    put('ServiceWorker', 'found, testing...');
+    try {
+      navigator.serviceWorker.register('test-sw.js', { scope: './test-sw-scope/' }).then(function (r) {
+        put('ServiceWorker', 'YES'); r.unregister();
+      }, function (e) { put('ServiceWorker', 'FAILED: ' + e.message); });
+    } catch (e) { put('ServiceWorker', 'FAILED: ' + e.message); }
+  }
+  put('User agent', navigator.userAgent);
+}());
+</script>
+</body></html>
