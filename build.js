@@ -1,8 +1,9 @@
 // Builds the static site into docs/. Usage: node build.js
-var fs = require('fs'), path = require('path');
+var fs = require('fs'), path = require('path'), crypto = require('crypto');
 var OUT = path.join(__dirname, 'docs'), SRC = path.join(__dirname, 'src');
 var IMG = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/';
 var PER_PAGE = 6;
+var ROOMY = 150; // characters
 var list = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'pokemon.json'), 'utf8'))
   .sort(function (a, b) { return a.id - b.id; });
 
@@ -29,13 +30,13 @@ function rows(cells, cols) {
   }
   return h + '</table>\n';
 }
-function page(file, title, body, root) {
+function page(file, title, body, root, cls) {
   var f = path.join(OUT, file);
   fs.mkdirSync(path.dirname(f), { recursive: true });
   fs.writeFileSync(f, '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">\n' +
     '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
     '<meta name="robots" content="noindex">\n<title>' + esc(title) + '</title>\n' +
-    '<link rel="stylesheet" href="' + (root || '') + 'style.css">\n</head><body>\n' + body + '</body></html>\n');
+    '<link rel="stylesheet" href="' + (root || '') + 'style.css">\n</head><body' + (cls ? ' class="' + cls + '"' : '') + '>\n' + body + '</body></html>\n');
 }
 function tile(p) {
   return '<a class="tile" href="p/' + pad(p.id) + '.html"><img src="' + IMG + p.id + '.png" width="60" height="60" alt="">' +
@@ -98,13 +99,21 @@ list.forEach(function (p, i) {
     '<td class="facts"><b>' + p.types.map(cap).join('<br>') + '</b><br>' + p.height + ' m<br>' + p.weight + ' kg</td></tr></table>\n' +
     '<p class="read">' + esc(p.story.join(' ')) + '</p>\n' +
     rows([btn(prev && pad(prev.id) + '.html', '&lt; Prev'), btn('../index' + (pg ? '-' + (pg + 1) : '') + '.html', 'List'),
-      btn(next && pad(next.id) + '.html', 'Next &gt;')], 3), '../');
+      btn(next && pad(next.id) + '.html', 'Next &gt;')], 3), '../',
+    // a short description leaves room for a bigger picture and bigger letters
+    p.story.join(' ').length <= ROOMY ? 'poke roomy' : 'poke');
 });
 // Offline: the worker, and a page that saves every file and picture
 fs.copyFileSync(path.join(SRC, 'sw.js'), path.join(OUT, 'sw.js'));
 var files = ['./'].concat(fs.readdirSync(OUT).filter(function (f) { return /\.(html|css)$/.test(f); }),
   fs.readdirSync(path.join(OUT, 'p')).map(function (f) { return 'p/' + f; }), ['offline.html']);
 list.forEach(function (p) { files.push(IMG + p.id + '.png', IMG + 'other/official-artwork/' + p.id + '.png'); });
+// a short fingerprint per page, so that a second save skips pages that did not change
+var vers = {};
+files.forEach(function (f) {
+  if (f.indexOf('https:') === 0 || f === 'offline.html') return;
+  vers[f] = crypto.createHash('md5').update(fs.readFileSync(path.join(OUT, f === './' ? 'index.html' : f))).digest('hex').slice(0, 8);
+});
 fs.writeFileSync(path.join(OUT, 'offline.html'),
-  fs.readFileSync(path.join(SRC, 'offline.html'), 'utf8').replace('/*FILES*/[]', JSON.stringify(files)));
+  fs.readFileSync(path.join(SRC, 'offline.html'), 'utf8').replace('/*FILES*/[]', JSON.stringify(files)).replace('/*VERS*/{}', JSON.stringify(vers)));
 console.log('Built ' + list.length + ' Pokémon into docs/');
